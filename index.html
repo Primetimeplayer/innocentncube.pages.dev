@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="google-site-verification" content="Lme0ovT5CaejxVjL0ej_KYpXvxQdIvyjclLWqcCJikU" />
+  <meta name="google-site-verification" content="Lme0ovT5CaejxVjL0ej_KYpXvxQdIvyjclLWqcCJikU">
   <title>Innocent Ncube | Software Engineer &amp; Independent Publisher</title>
-  <meta name="description" content="Innocent Ncube is a software engineer and independent publisher in Łódź, Poland. He builds developer intelligence tools and publishes Signal Tech and Loft &amp; Ledge.">
+  <meta name="description" content="Innocent Ncube is a software engineer and independent publisher in Łódź, Poland. He builds GhostThread and publishes Signal Tech and Loft &amp; Ledge.">
   <meta name="author" content="Innocent Ncube">
   <link rel="canonical" href="https://innocentncube.pages.dev/">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231b3045'/%3E%3Cpath fill='white' d='M5 8h4v16H5zm7 0h4l7 10V8h4v16h-4l-7-10v10h-4z'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='5'%20fill='%231b3045'/%3E%3Cpath%20fill='white'%20d='M5%208h4v16H5zm7%200h4l7%2010V8h4v16h-4l-7-10v10h-4z'/%3E%3C/svg%3E">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Innocent Ncube">
   <meta property="og:title" content="Innocent Ncube | Software Engineer &amp; Independent Publisher">
-  <meta property="og:description" content="Developer intelligence tools and independent technical research from Łódź, Poland. Explore Signal Tech and Loft &amp; Ledge.">
+  <meta property="og:description" content="Explore Signal Tech, Loft &amp; Ledge and GhostThread, an offline notebook now in Android testing.">
   <meta property="og:url" content="https://innocentncube.pages.dev/">
   <meta property="og:image" content="https://innocentncube.pages.dev/share.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
   <meta property="profile:last_name" content="Ncube">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Innocent Ncube | Software Engineer &amp; Independent Publisher">
-  <meta name="twitter:description" content="Developer intelligence tools and independent technical research from Łódź, Poland. Explore Signal Tech and Loft &amp; Ledge.">
+  <meta name="twitter:description" content="Explore Signal Tech, Loft &amp; Ledge and GhostThread, an offline notebook now in Android testing.">
   <meta name="twitter:image" content="https://innocentncube.pages.dev/share.png">
   <meta name="twitter:image:alt" content="Innocent Ncube, software engineer and independent publisher in Łódź, Poland">
   <script type="application/ld+json">
@@ -32,13 +32,13 @@
     "@graph": [
       {
         "@type": "ProfilePage",
-        "@id": "https://innocentncube.pages.dev",
-        "url": "https://innocentncube.pages.dev",
-        "mainEntity": { "@id": "https://innocentncube.pages.dev" }
+        "@id": "https://innocentncube.pages.dev/",
+        "url": "https://innocentncube.pages.dev/",
+        "mainEntity": { "@id": "https://innocentncube.pages.dev/#name" }
       },
       {
         "@type": "Person",
-        "@id": "https://innocentncube.pages.dev",
+        "@id": "https://innocentncube.pages.dev/#name",
         "name": "Innocent Ncube",
         "jobTitle": "Software Engineer & Independent Publisher",
         "url": "https://innocentncube.pages.dev",
@@ -53,7 +53,8 @@
         ],
         "owns": [
           { "@id": "https://signaltechnews.com" },
-          { "@id": "https://loftandledge.com" }
+          { "@id": "https://loftandledge.com" },
+          { "@id": "https://innocentncube.pages.dev/#ghostthread" }
         ]
       },
       {
@@ -61,14 +62,27 @@
         "@id": "https://signaltechnews.com",
         "name": "Signal Tech",
         "url": "https://signaltechnews.com",
-        "creator": { "@id": "https://innocentncube.pages.dev" }
+        "creator": { "@id": "https://innocentncube.pages.dev/#name" }
       },
       {
         "@type": "WebSite",
         "@id": "https://loftandledge.com",
         "name": "Loft & Ledge",
         "url": "https://loftandledge.com",
-        "creator": { "@id": "https://innocentncube.pages.dev" }
+        "creator": { "@id": "https://innocentncube.pages.dev/#name" }
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://innocentncube.pages.dev/#ghostthread",
+        "name": "GhostThread",
+        "url": "https://innocentncube.pages.dev/#ghostthread",
+        "image": "https://innocentncube.pages.dev/ghostthread.png",
+        "sameAs": "https://github.com/Primetimeplayer/ghost-thread",
+        "description": "An offline notebook that brings back notes, recordings and photos based on time or place.",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Android",
+        "softwareVersion": "2.0.0",
+        "creator": { "@id": "https://innocentncube.pages.dev/#name" }
       }
     ]
   }
@@ -172,6 +186,21 @@
             <p>Measurement-first garage storage engineering guides, span-table analyses, and clearance calculators.</p>
             <span class="domain">loftandledge.com</span>
           </a>
+        </article>
+        <article class="project" id="ghostthread" aria-labelledby="ghostthread-name">
+          <img class="symbol" src="ghostthread.png" width="44" height="44" alt="">
+          <div>
+            <h3 id="ghostthread-name">GhostThread</h3>
+            <span class="status">Testing · Pre-Play Store</span>
+          </div>
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 22 18"><use href="#mail"/></svg>
+          <p>An offline notebook that brings back notes, recordings and photos based on time or place.
+            <span class="stack">Flutter · Dart · Hive</span>
+          </p>
+          <div class="project-links">
+            <a class="domain" href="mailto:SignalTech.News@gmail.com?subject=GhostThread%20Beta%20Testing" aria-label="Join Android Test for GhostThread by email">Join Android Test</a>
+            <a class="repo" href="https://github.com/Primetimeplayer/ghost-thread" aria-label="View Repo for GhostThread on GitHub">View Repo <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20"><use href="#out"/></svg></a>
+          </div>
         </article>
       </div>
     </section>

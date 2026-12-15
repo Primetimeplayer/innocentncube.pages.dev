@@ -3,11 +3,27 @@
   --body: #47576a;
   --blue: #204fb9;
   --rule: #d7dfe7;
+  --paper: #fafbfd;
+  --card: white;
+  --tint: #eaf0ff;
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   color: var(--ink);
-  background: #fafbfd;
+  background: var(--paper);
   font: 100%/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ink: #edf3fa;
+    --body: #b7c6d8;
+    --blue: #96baff;
+    --rule: #33475e;
+    --paper: #0e1825;
+    --card: #162538;
+    --tint: #213958;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -52,29 +68,56 @@ h2 {
 h2::before, h2::after { content: ""; }
 h2::before { width: .48rem; height: .48rem; background: #285bd5; }
 h2::after { margin-left: .5rem; height: 1px; background: var(--rule); flex: 1; }
-.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
 .project {
+  position: relative;
   display: grid;
   grid-template-columns: auto 1fr auto;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: minmax(3.5rem, auto) 1fr auto;
   gap: 1.12rem 1rem;
   align-items: center;
   height: 100%;
   padding: clamp(1.3rem, 2.4vw, 2rem);
   border-radius: .8rem;
   border: 1px solid var(--rule);
-  background: white;
+  background: var(--card);
   box-shadow: 0 3px 6px #19314b06;
 }
-.symbol { width: 2.75rem; }
+.symbol { width: 2.75rem; height: auto; }
 h3 { font-size: 1.55rem; line-height: 1.2; letter-spacing: -.04em; font-weight: 650; }
 .project .arrow { width: 1.4rem; color: var(--body); }
-.project p, .domain { grid-column: 1 / -1; }
-.project p { align-self: start; color: var(--body); max-width: 48ch; font-size: 1.06rem; }
+.project p, .project > .domain, .project-links { grid-column: 1 / -1; }
+.project p { align-self: start; color: var(--body); max-width: 48ch; font-size: 1.06rem; text-wrap: pretty; }
 .domain { font: .88rem/1.5 var(--mono); color: var(--blue); }
-.project:hover, .project:focus-visible { border-color: var(--blue); }
-.project:hover .arrow { color: var(--blue); }
-.project:hover .domain { text-decoration: underline; text-underline-offset: .25em; }
+.project:hover, .project:focus-within { border-color: var(--blue); }
+.project:hover h3,
+.project:hover > .arrow { color: var(--blue); }
+a.project:hover .domain, .project-links a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.status {
+  display: inline-block;
+  padding: .18rem .55rem;
+  border-radius: 2rem;
+  color: var(--blue);
+  background: var(--tint);
+  font-size: .73rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.stack { display: block; margin-top: .55rem; font: .81rem/1.5 var(--mono); }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem .5rem; }
+/* Keep the card clickable without nesting the repository link in the mail link. */
+.project-links .domain::after { content: ""; position: absolute; inset: 0; border-radius: .8rem; }
+.repo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  padding: .7rem 0;
+  margin: -.7rem 0;
+  font-size: .88rem;
+  color: var(--body);
+}
+.repo .arrow { width: .9em; color: inherit; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.4rem; margin: 3.25rem 0; }
 footer h2 { flex: 0 0 100%; }
 .social { gap: 1.6rem; color: var(--blue); }
@@ -82,6 +125,10 @@ address { gap: .8rem 2.5rem; flex-wrap: wrap; font-style: normal; }
 address a { gap: .65rem; }
 address svg { width: 1.25rem; color: var(--blue); }
 
+@media (max-width: 1100px) {
+  .projects { grid-template-columns: repeat(2, 1fr); }
+  .projects > article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 @media (max-width: 860px) {
   body { width: 91%; }
   .intro { grid-template-columns: 1fr 32%; }
@@ -102,7 +149,7 @@ address svg { width: 1.25rem; color: var(--blue); }
   .layers { justify-self: center; width: min(68%, 16rem); }
   .symbol { width: 2.3rem; }
   .project p { font-size: 1rem; }
-  .project .arrow { width: 1.1rem; }
+  .project > .arrow { width: 1.1rem; }
   footer { margin: 2.5rem 0; }
   address { font-size: .94rem; }
 }
