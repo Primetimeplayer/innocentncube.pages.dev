@@ -103,21 +103,15 @@ a.project:hover .domain, .project-links a:hover { text-decoration: underline; te
   line-height: 1.4;
   font-weight: 600;
 }
-.stack { display: block; margin-top: .55rem; font: .81rem/1.5 var(--mono); }
-.project-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem .5rem; }
-/* Make the card a download target while keeping the repository link separate. */
+.stack { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .85rem; margin-top: .55rem; font: .81rem/1.5 var(--mono); }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .6rem; margin: -.65rem 0; }
+.project-links a { display: inline-flex; align-items: center; gap: .3rem; padding: .65rem 0; min-height: 44px; }
+/* The web link covers the card. The APK and source stay independently clickable. */
 .project-links .domain::after { content: ""; position: absolute; inset: 0; border-radius: .8rem; }
-.repo {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: .25rem;
-  padding: .7rem 0;
-  margin: -.7rem 0;
-  font-size: .88rem;
-  color: var(--body);
-}
-.repo .arrow { width: .9em; color: inherit; }
+.repo, .apk { position: relative; z-index: 1; color: var(--blue); }
+.repo { text-decoration: underline; text-underline-offset: .2em; padding: .3rem 0; }
+.apk { font-size: .9rem; font-weight: 550; }
+.apk .arrow { width: 1em; color: inherit; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.4rem; margin: 3.25rem 0; }
 footer h2 { flex: 0 0 100%; }
 .social { gap: 1.6rem; color: var(--blue); }
